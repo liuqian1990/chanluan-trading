@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: chanluan_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: chanluan_trading
+      MYSQL_USER: chanluan
+      MYSQL_PASSWORD: chanluan123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./config/mysql_init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password
+    restart: unless-stopped
+    networks:
+      - chanluan_network
+
+  # Redis缓存
+  redis:
+    image: redis:7-alpine
+    container_name: chanluan_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+    networks:
+      - chanluan_network
+
+  # Redis Commander (Redis管理界面)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: chanluan_redis_commander
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - chanluan_network
+
+  # phpMyAdmin (MySQL管理界面)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: chanluan_phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: chanluan
+      PMA_PASSWORD: chanluan123
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    networks:
+      - chanluan_network
+
+  # 缠论交易系统
+  chanluan_app:
+    build: .
+    container_name: chanluan_app
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: chanluan
+      MYSQL_PASSWORD: chanluan123
+      MYSQL_DATABASE: chanluan_trading
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+      - redis
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - chanluan_network
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  chanluan_network:
+    driver: bridge

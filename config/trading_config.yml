@@ -1,0 +1,124 @@
+# 缠论交易系统配置文件
+
+# 交易配置
+trading:
+  # 交易对和时间周期
+  symbols: ["BTC/USDT", "ETH/USDT"]
+  timeframe: "1h"
+  mode: "live"  # live, paper, backtest
+  
+  # 风险控制参数
+  risk:
+    max_position_size: 0.1      # 最大仓位比例 (10%)
+    stop_loss: 0.02             # 止损比例 (2%)
+    take_profit: 0.04           # 止盈比例 (4%)
+    max_daily_loss: 0.05        # 最大日亏损 (5%)
+    max_drawdown: 0.15          # 最大回撤 (15%)
+    position_sizing: "fixed"    # 仓位管理方式: fixed, kelly, volatility
+  
+  # 缠论分析参数
+  chanlun:
+    fractal_strength_threshold: 0.7    # 分型强度阈值
+    stroke_min_length: 3               # 笔最小长度
+    segment_min_strokes: 3             # 线段最小笔数
+    center_min_segments: 3             # 中枢最小线段数
+    divergence_threshold: 0.8          # 背驰阈值
+    signal_confidence_threshold: 0.6   # 信号置信度阈值
+  
+  # 交易策略参数
+  strategy:
+    enable_long: true           # 允许做多
+    enable_short: true          # 允许做空
+    min_volume: 1000           # 最小成交量
+    max_spread: 0.001          # 最大价差 (0.1%)
+    order_timeout: 30          # 订单超时时间 (秒)
+
+# 交易所配置
+exchange:
+  name: "binance"
+  api_key: "${BINANCE_API_KEY}"
+  secret: "${BINANCE_SECRET}"
+  sandbox: false
+  rate_limit: 1200
+  timeout: 30
+  
+  # 交易参数
+  trading:
+    leverage: 1                # 杠杆倍数
+    margin_mode: "isolated"     # 保证金模式: isolated, cross
+    position_mode: "one_way"   # 持仓模式: one_way, hedge
+
+# 存储配置
+storage:
+  mysql:
+    host: "localhost"
+    port: 3306
+    user: "chanluan"
+    password: "chanluan123"
+    database: "chanluan_trading"
+    charset: "utf8mb4"
+    pool_size: 20
+    max_overflow: 30
+  
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: ""
+    max_connections: 20
+    decode_responses: true
+
+# 监控配置
+monitoring:
+  health_check_interval: 60    # 健康检查间隔 (秒)
+  alert_threshold: 3           # 告警阈值 (连续失败次数)
+  data_timeout: 300           # 数据超时时间 (秒)
+  log_level: "INFO"           # 日志级别
+  
+  # 告警配置
+  alerts:
+    enable_email: false
+    enable_sms: false
+    enable_webhook: false
+    email_smtp: ""
+    email_user: ""
+    email_password: ""
+    webhook_url: ""
+
+# 数据源配置
+data_sources:
+  primary: "binance"
+  backup: "okx"
+  update_interval: 60         # 数据更新间隔 (秒)
+  history_days: 30            # 历史数据天数
+  cache_ttl: 3600            # 缓存TTL (秒)
+
+# 性能配置
+performance:
+  max_workers: 10             # 最大工作线程数
+  batch_size: 100            # 批量处理大小
+  connection_pool_size: 20   # 连接池大小
+  cache_size: 1000          # 缓存大小
+  gc_interval: 3600         # 垃圾回收间隔 (秒)
+
+# 安全配置
+security:
+  enable_encryption: true     # 启用加密
+  api_key_encryption: true   # API密钥加密
+  log_sensitive_data: false  # 记录敏感数据
+  max_login_attempts: 5      # 最大登录尝试次数
+  session_timeout: 3600      # 会话超时时间 (秒)
+
+# 备份配置
+backup:
+  enable_auto_backup: true   # 启用自动备份
+  backup_interval: 3600     # 备份间隔 (秒)
+  backup_retention: 7       # 备份保留天数
+  backup_path: "backup"     # 备份路径
+  
+# 开发配置
+development:
+  debug_mode: false          # 调试模式
+  profile_mode: false        # 性能分析模式
+  mock_data: false          # 使用模拟数据
+  test_mode: false          # 测试模式

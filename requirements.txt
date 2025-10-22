@@ -1,0 +1,35 @@
+# BTC/ETH 缠论交易系统依赖包
+
+# 核心依赖
+ccxt>=4.0.0
+pandas>=1.3.0
+numpy>=1.21.0
+requests>=2.25.0
+python-dotenv>=1.0.0
+
+# Web框架
+fastapi>=0.100.0
+uvicorn>=0.22.0
+python-multipart>=0.0.20
+
+# 网络和通信
+websockets>=12.0
+
+# 数据可视化
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# 工具库
+schedule>=1.2.0
+loguru>=0.7.0
+pydantic>=2.0.0
+
+# 存储系统依赖
+sqlalchemy>=2.0.0
+aiomysql>=0.2.0
+redis>=4.0.0
+pymysql>=1.0.0
+
+# 可选依赖（用于高级功能）
+# ta-lib>=0.4.28  # 技术分析库（需要额外安装）

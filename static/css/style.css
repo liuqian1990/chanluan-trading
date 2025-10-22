@@ -1,0 +1,146 @@
+/* 自定义样式 */
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    font-weight: 600;
+}
+
+.metric-item {
+    padding: 10px;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+.signal-item {
+    border-left: 4px solid #28a745;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 0.25rem;
+}
+
+.signal-item.sell {
+    border-left-color: #dc3545;
+}
+
+.signal-item.buy {
+    border-left-color: #28a745;
+}
+
+.signal-confidence {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.signal-reason {
+    font-size: 0.875rem;
+    color: #495057;
+    margin-top: 5px;
+}
+
+.position-item {
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #fff;
+}
+
+.position-pnl {
+    font-weight: bold;
+}
+
+.position-pnl.positive {
+    color: #28a745;
+}
+
+.position-pnl.negative {
+    color: #dc3545;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-online {
+    background-color: #28a745;
+}
+
+.status-offline {
+    background-color: #dc3545;
+}
+
+.btn-group .btn-check:checked + .btn {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: 10px;
+    }
+    
+    .card {
+        margin-bottom: 15px;
+    }
+}
+
+/* 动画效果 */
+.signal-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 滚动条样式 */
+#signals-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+#signals-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#signals-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+#signals-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
