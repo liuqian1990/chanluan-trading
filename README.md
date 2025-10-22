@@ -46,7 +46,7 @@
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/yourusername/chanluan-trading.git
+git clone https://github.com/liuqian1990/chanluan-trading.git
 cd chanluan-trading
 ```
 
@@ -225,8 +225,8 @@ python test_main_simple.py
 
 ## 📞 联系方式
 
-- 项目链接: [https://github.com/yourusername/chanluan-trading](https://github.com/yourusername/chanluan-trading)
-- 问题反馈: [Issues](https://github.com/yourusername/chanluan-trading/issues)
+- 项目链接: [https://github.com/liuqian1990/chanluan-trading](https://github.com/liuqian1990/chanluan-trading)
+- 问题反馈: [Issues](https://github.com/liuqian1990/chanluan-trading/issues)
 
 ---
 
